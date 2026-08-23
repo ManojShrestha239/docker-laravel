@@ -1,1 +1,2 @@
-./backend
+# Ignore the backend folder
+/backend/
