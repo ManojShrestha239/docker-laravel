@@ -1,0 +1,39 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.docker
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker compose (no need to copy into build context)
+docker-compose*.yml
+
+# Test & build artifacts
+phpunit.xml
+tests/
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Documentation
+README.md
+docs/
+LICENSE

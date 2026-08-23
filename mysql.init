@@ -1,0 +1,17 @@
+-- =============================================================================
+-- MySQL Initialization Script
+--
+-- HOW IT WORKS:
+-- When MySQL starts for the first time, it looks for .sql files in /docker-entrypoint-initdb.d/
+-- This script is mounted there via docker-compose.yml volumes.
+--
+-- NOTE: The MySQL Docker entrypoint ALREADY creates the database and user based on
+-- the MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD environment variables.
+-- So this script only needs to handle additional setup beyond what the entrypoint does.
+-- =============================================================================
+
+-- Ensure the performance_schema is accessible (needed by some monitoring tools)
+GRANT SELECT ON performance_schema.* TO 'laravel'@'%';
+
+-- Flush privilege tables so the changes take effect immediately
+FLUSH PRIVILEGES;
